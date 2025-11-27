@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitLife - Your Journey to a Healthier You</title>
+    <!-- Preconnect for Pollinations AI for faster image loading -->
+    <link rel="preconnect" href="https://image.pollinations.ai">
+    <!-- Google Fonts: Poppins for headings, Inter for body text -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom CSS for global styles, animations, and Tailwind overrides -->
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Custom button styles using Tailwind's @apply */
+        .btn-primary {
+            @apply inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-full text-white bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 md:py-4 md:text-lg md:px-10 transition duration-300 ease-in-out transform hover:-translate-y-1 shadow-lg;
+        }
+        .btn-secondary {
+            @apply inline-flex items-center justify-center px-8 py-3 border border-purple-400 text-base font-medium rounded-full text-purple-200 bg-transparent hover:bg-purple-700 hover:text-white md:py-4 md:text-lg md:px-10 transition duration-300 ease-in-out transform hover:-translate-y-1 shadow-lg;
+        }
+
+        /* Hero section custom animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 1s ease-out forwards;
+            opacity: 0; /* Ensure elements are hidden before animation */
+        }
+        .animate-fade-in-up-delay-500 {
+            animation: fadeInUp 1s ease-out forwards;
+            animation-delay: 0.5s;
+            opacity: 0;
+        }
+        .animate-fade-in-up-delay-1000 {
+            animation: fadeInUp 1s ease-out forwards;
+            animation-delay: 1s;
+            opacity: 0;
+        }
+
+        /* Subtle background pattern for CTA section */
+        .bg-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 10v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM2 6h28v2H2zm0 4h28v2H2zm0 4h28v2H2zm30 0h28v2H30zm0 4h28v2H30zm0 4h28v2H30zM2 36h28v2H2zm0 4h28v2H2zm0 4h28v2H2zm30 0h28v2H30zm0 4h28v2H30zm0 4h28v2H30zM2 0h28v2H2zm0 4h28v2H2zm0 4h28v2H2zm30 0h28v2H30zm0 4h28v2H30zm0 4h28v2H30zM2 18h28v2H2zm0 4h28v2H2zm0 4h28v2H2zm30 0h28v2H30zm0 4h28v2H30zm0 4h28v2H30z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200 antialiased overflow-x-hidden">
+
+    <!-- Header & Navigation -->
+    <header class="fixed w-full z-50 py-4 bg-gray-900/80 backdrop-blur-md shadow-lg transition-all duration-300">
+        <nav class="container mx-auto px-6 flex items-center justify-between">
+            <a href="#" class="text-3xl font-extrabold text-white">FitLife<span class="text-purple-500">.</span></a>
+            <div class="hidden lg:flex items-center space-x-8">
+                <a href="#home" class="text-white hover:text-purple-400 transition-colors duration-300 text-lg">Home</a>
+                <a href="#features" class="text-white hover:text-purple-400 transition-colors duration-300 text-lg">Features</a>
+                <a href="#plans" class="text-white hover:text-purple-400 transition-colors duration-300 text-lg">Plans</a>
+                <a href="#app" class="text-white hover:text-purple-400 transition-colors duration-300 text-lg">App</a>
+                <a href="#testimonials" class="text-white hover:text-purple-400 transition-colors duration-300 text-lg">Testimonials</a>
+                <a href="#blog" class="text-white hover:text-purple-400 transition-colors duration-300 text-lg">Blog</a>
+                <a href="#contact" class="btn-primary">Join Now</a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="lg:hidden text-white focus:outline-none">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </nav>
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="lg:hidden fixed top-0 left-0 w-full h-full bg-gray-900/95 backdrop-blur-lg transform -translate-x-full transition-transform duration-300 ease-in-out z-40 flex flex-col items-center justify-center space-y-8">
+            <button id="close-mobile-menu" class="absolute top-6 right-6 text-white focus:outline-none">
+                <i class="fas fa-times text-3xl"></i>
+            </button>
+            <a href="#home" class="text-white text-3xl font-bold hover:text-purple-400 transition-colors duration-300" onclick="document.getElementById('mobile-menu').classList.add('-translate-x-full')">Home</a>
+            <a href="#features" class="text-white text-3xl font-bold hover:text-purple-400 transition-colors duration-300" onclick="document.getElementById('mobile-menu').classList.add('-translate-x-full')">Features</a>
+            <a href="#plans" class="text-white text-3xl font-bold hover:text-purple-400 transition-colors duration-300" onclick="document.getElementById('mobile-menu').classList.add('-translate-x-full')">Plans</a>
+            <a href="#app" class="text-white text-3xl font-bold hover:text-purple-400 transition-colors duration-300" onclick="document.getElementById('mobile-menu').classList.add('-translate-x-full')">App</a>
+            <a href="#testimonials" class="text-white text-3xl font-bold hover:text-purple-400 transition-colors duration-300" onclick="document.getElementById('mobile-menu').classList.add('-translate-x-full')">Testimonials</a>
+            <a href="#blog" class="text-white text-3xl font-bold hover:text-purple-400 transition-colors duration-300" onclick="document.getElementById('mobile-menu').classList.add('-translate-x-full')">Blog</a>
+            <a href="#contact" class="btn-primary text-xl" onclick="document.getElementById('mobile-menu').classList.add('-translate-x-full')">Join Now</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="relative bg-cover bg-center h-screen flex items-center justify-center text-center overflow-hidden" style="background-image: url('https://image.pollinations.ai/prompt/dynamic%20shot%20of%20a%20person%20exercising%20in%20a%20modern%20gym%20with%20neon%20lights%20and%20abstract%20fitness%20elements?width=1920&height=1080&nologo=true');">
+            <div class="absolute inset-0 bg-gradient-to-br from-purple-900/70 to-indigo-900/70"></div>
+            <div class="relative z-10 px-6 max-w-4xl mx-auto">
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white leading-tight mb-6 animate-fade-in-up">Unleash Your Potential.<br>Transform Your Life.</h1>
+                <p class="text-xl md:text-2xl text-purple-100 mb-10 animate-fade-in-up-delay-500">FitLife empowers you with personalized plans, expert guidance, and a thriving community to achieve your ultimate fitness goals.</p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4 animate-fade-in-up-delay-1000">
+                    <a href="#plans" class="btn-primary">Explore Plans</a>
+                    <a href="#contact" class="btn-secondary">Get a Free Consultation</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features/About Section -->
+        <section id="features" class="py-20 md:py-32 bg-gray-900 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-gray-800 to-gray-900 opacity-50 z-0"></div>
+            <div class="container mx-auto px-6 relative z-10">
+                <h2 class="text-4xl md:text-5xl font-extrabold text-center text-white mb-6">Why Choose FitLife?</h2>
+                <p class="text-lg md:text-xl text-center text-purple-200 max-w-3xl mx-auto mb-16">We combine cutting-edge science with passionate coaching to deliver results that last. Your journey starts here.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <!-- Feature 1 -->
+                    <div class="bg-gray-800/60 backdrop-blur-md rounded-2xl p-8 shadow-xl border border-purple-800 hover:border-purple-600 transition-all duration-300 group">
+                        <div class="text-5xl text-purple-400 mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Personalized Training</h3>
+                        <p class="text-purple-100 leading-relaxed">Custom workout routines tailored to your body, goals, and lifestyle. Achieve maximum results with expert guidance.</p>
+                    </div>
+                    <!-- Feature 2 -->
+                    <div class="bg-gray-800/60 backdrop-blur-md rounded-2xl p-8 shadow-xl border border-purple-800 hover:border-purple-600 transition-all duration-300 group">
+                        <div class="text-5xl text-purple-400 mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-apple-alt"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Nutrition Coaching</h3>
+                        <p class="text-purple-100 leading-relaxed">Develop sustainable eating habits with meal plans and dietary advice from certified nutritionists.</p>
+                    </div>
+                    <!-- Feature 3 -->
+                    <div class="bg-gray-800/60 backdrop-blur-md rounded-2xl p-8 shadow-xl border border-purple-800 hover:border-purple-600 transition-all duration-300 group">
+                        <div class="text-5xl text-purple-400 mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Supportive Community</h3>
+                        <p class="text-purple-100 leading-relaxed">Join a vibrant community of like-minded individuals, share progress, and stay motivated together.</p>
+                    </div>
+                    <!-- Feature 4 -->
+                    <div class="bg-gray-800/60 backdrop-blur-md rounded-2xl p-8 shadow-xl border border-purple-800 hover:border-purple-600 transition-all duration-300 group">
+                        <div class="text-5xl text-purple-400 mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Progress Tracking</h3>
+                        <p class="text-purple-100 leading-relaxed">Monitor your advancements with intuitive tools and regular assessments, ensuring you stay on track.</p>
+                    </div>
+                    <!-- Feature 5 -->
+                    <div class="bg-gray-800/60 backdrop-blur-md rounded-2xl p-8 shadow-xl border border-purple-800 hover:border-purple-600 transition-all duration-300 group">
+                        <div class="text-5xl text-purple-400 mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Holistic Wellness</h3>
+                        <p class="text-purple-100 leading-relaxed">Focus on overall well-being, including mental resilience, stress reduction, and healthy living practices.</p>
+                    </div>
+                    <!-- Feature 6 -->
+                    <div class="bg-gray-800/60 backdrop-blur-md rounded-2xl p-8 shadow-xl border border-purple-800 hover:border-purple-600 transition-all duration-300 group">
+                        <div class="text-5xl text-purple-400 mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Flexible Scheduling</h3>
+                        <p class="text-purple-100 leading-relaxed">Work out on your terms with flexible timings and online options that fit seamlessly into your busy life.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Plans Section -->
+        <section id="plans" class="py-20 md:py-32 bg-gray-950 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-purple-900/30 to-indigo-900/30 opacity-50 z-0"></div>
+            <div class="container mx-auto px-6 relative z-10">
+                <h2 class="text-4xl md:text-5xl font-extrabold text-center text-white mb-6">Our Flexible Fitness Plans</h2>
+                <p class="text-lg md:text-xl text-center text-purple-200 max-w-3xl mx-auto mb-16">Choose the plan that best fits your goals and start your transformation today.</p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+                    <!-- Plan 1: Core Fitness -->
+                    <div class="bg-gray-800/70 backdrop-blur-lg rounded-3xl p-10 shadow-2xl border-2 border-purple-700 hover:border-purple-500 transition-all duration-500 transform hover:-translate-y-2">
+                        <h3 class="text-3xl font-extrabold text-white mb-4">Core Fitness</h3>
+                        <p class="text-purple-200 mb-6">Build a strong foundation for a healthier lifestyle.</p>
+                        <div class="text-5xl font-extrabold text-white mb-8">
+                            $49<span class="text-xl font-normal text-purple-300">/month</span>
+                        </div>
+                        <ul class="space-y-4 text-lg text-purple-100 mb-10">
+                            <li><i class="fas fa-check-circle text-purple-400 mr-3"></i>Access to basic gym facilities</li>
+                            <li><i class="fas fa-check-circle text-purple-400 mr-3"></i>Weekly group fitness classes</li>
+                            <li><i class="fas fa-check-circle text-purple-400 mr-3"></i>Basic diet guidelines</li>
+                            <li><i class="fas fa-check-circle text-purple-400 mr-3"></i>Progress tracking via app</li>
+                        </ul>
+                        <a href="#contact" class="btn-primary w-full text-center">Get Started</a>
+                    </div>
+
+                    <!-- Plan 2: Elite Transformation (Featured) -->
+                    <div class="bg-gradient-to-br from-purple-800 to-indigo-800 rounded-3xl p-10 shadow-2xl border-2 border-purple-400 relative overflow-hidden transform scale-105 transition-all duration-500 z-10">
+                        <span class="absolute top-0 right-0 bg-yellow-400 text-gray-900 text-xs font-bold px-4 py-2 rounded-bl-lg">Most Popular</span>
+                        <h3 class="text-3xl font-extrabold text-white mb-4">Elite Transformation</h3>
+                        <p class="text-purple-200 mb-6">Accelerate your results with comprehensive support.</p>
+                        <div class="text-5xl font-extrabold text-white mb-8">
+                            $99<span class="text-xl font-normal text-purple-300">/month</span>
+                        </div>
+                        <ul class="space-y-4 text-lg text-white mb-10">
+                            <li><i class="fas fa-check-circle text-yellow-400 mr-3"></i>Everything in Core Fitness</li>
+                            <li><i class="fas fa-check-circle text-yellow-400 mr-3"></i>2x weekly 1-on-1 personal training</li>
+                            <li><i class="fas fa-check-circle text-yellow-400 mr-3"></i>Personalized meal plans & coaching</li>
+                            <li><i class="fas fa-check-circle text-yellow-400 mr-3"></i>Monthly body composition analysis</li>
+                            <li><i class="fas fa-check-circle text-yellow-400 mr-3"></i>Priority access to workshops</li>
+                        </ul>
+                        <a href="#contact" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-full text-purple-900 bg-yellow-400 hover:bg-yellow-300 md:py-4 md:text-lg md:px-10 transition duration-300 ease-in-out transform hover:-translate-y-1 shadow-lg w-full text-center">Choose Plan</a>
+                    </div>
+
+                    <!-- Plan 3: Ultimate Performance -->
+                    <div class="bg-gray-800/70 backdrop-blur-lg rounded-3xl p-10 shadow-2xl border-2 border-purple-700 hover:border-purple-500 transition-all duration-500 transform hover:-translate-y-2">
+                        <h3 class="text-3xl font-extrabold text-white mb-4">Ultimate Performance</h3>
+                        <p class="text-purple-200 mb-6">For athletes and serious enthusiasts seeking peak performance.</p>
+                        <div class="text-5xl font-extrabold text-white mb-8">
+                            $149<span class="text-xl font-normal text-purple-300">/month</span>
+                        </div>
+                        <ul class="space-y-4 text-lg text-purple-100 mb-10">
+                            <li><i class="fas fa-check-circle text-purple-400 mr-3"></i>Everything in Elite Transformation</li>
+                            <li><i class="fas fa-check-circle text-purple-400 mr-3"></i>Unlimited personal training sessions</li>
+                            <li><i class="fas fa-check-circle text-purple-400 mr-3"></i>Advanced physiological testing</li>
+                            <li><i class="fas fa-check-circle text-purple-400 mr-3"></i>Recovery and injury prevention coaching</li>
+                            <li><i class="fas fa-check-circle text-purple-400 mr-3"></i>Exclusive access to elite masterclasses</li>
+                        </ul>
+                        <a href="#contact" class="btn-primary w-full text-center">Go Ultimate</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- App Download Section -->
+        <section id="app" class="py-20 md:py-32 bg-gray-900 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-indigo-900/30 to-purple-900/30 opacity-50 z-0"></div>
+            <div class="container mx-auto px-6 relative z-10 grid grid-cols-1 lg:grid-cols-2 items-center gap-16">
+                <div class="order-2 lg:order-1 text-center lg:text-left">
+                    <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-6">Your Fitness Journey, In Your Pocket.</h2>
+                    <p class="text-lg md:text-xl text-purple-200 mb-8 max-w-xl mx-auto lg:mx-0">Download the FitLife App to track your workouts, monitor nutrition, connect with trainers, and manage your progress effortlessly, anytime, anywhere.</p>
+                    <ul class="space-y-4 text-left inline-block lg:block text-purple-100 text-lg mb-10">
+                        <li><i class="fas fa-check-square text-purple-400 mr-3"></i>Personalized workout plans</li>
+                        <li><i class="fas fa-check-square text-purple-400 mr-3"></i>Nutrition tracking & meal logging</li>
+                        <li><i class="fas fa-check-square text-purple-400 mr-3"></i>Live classes & on-demand workouts</li>
+                        <li><i class="fas fa-check-square text-purple-400 mr-3"></i>Community support & challenges</li>
+                    </ul>
+                    <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+                        <a href="#" class="inline-flex items-center px-6 py-3 bg-gray-700 rounded-lg shadow-md hover:bg-gray-600 transition-colors duration-300">
+                            <i class="fab fa-apple text-3xl text-white mr-3"></i>
+                            <div>
+                                <p class="text-xs text-gray-300">Download on the</p>
+                                <p class="text-xl font-semibold text-white">App Store</p>
+                            </div>
+                        </a>
+                        <a href="#" class="inline-flex items-center px-6 py-3 bg-gray-700 rounded-lg shadow-md hover:bg-gray-600 transition-colors duration-300">
+                            <i class="fab fa-google-play text-3xl text-white mr-3"></i>
+                            <div>
+                                <p class="text-xs text-gray-300">GET IT ON</p>
+                                <p class="text-xl font-semibold text-white">Google Play</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2 flex justify-center">
+                    <img src="https://image.pollinations.ai/prompt/sleek%20fitness%20app%20ui%20on%20a%20smartphone%20screen%20with%20workout%20tracking%20and%20dark%20mode?width=600&height=800&nologo=true" alt="FitLife Mobile App" class="w-full max-w-sm rounded-3xl shadow-2xl transform rotate-3 hover:rotate-0 transition-transform duration-500 border-4 border-purple-600" loading="lazy" decoding="async">
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="py-20 md:py-32 bg-gray-950 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-purple-900/40 to-indigo-900/40 opacity-50 z-0"></div>
+            <div class="container mx-auto px-6 relative z-10">
+                <h2 class="text-4xl md:text-5xl font-extrabold text-center text-white mb-6">What Our Clients Say</h2>
+                <p class="text-lg md:text-xl text-center text-purple-200 max-w-3xl mx-auto mb-16">Hear from our community members who have transformed their lives with FitLife.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <!-- Testimonial 1 -->
+                    <div class="bg-gray-800/70 backdrop-blur-lg rounded-2xl p-8 shadow-xl border border-purple-800 flex flex-col items-center text-center">
+                        <img src="https://image.pollinations.ai/prompt/smiling%20fit%20woman%20portrait?width=120&height=120&nologo=true" alt="Client Sarah J." class="w-32 h-32 rounded-full object-cover mb-6 border-4 border-purple-500" loading="lazy" decoding="async">
+                        <p class="text-lg text-purple-100 italic mb-6">"FitLife changed my entire perspective on fitness. The personalized coaching helped me lose 20 lbs and gain incredible strength. I feel more confident than ever!"</p>
+                        <h4 class="font-semibold text-xl text-white">- Sarah J.</h4>
+                        <p class="text-purple-300">Marketing Manager</p>
+                    </div>
+                    <!-- Testimonial 2 -->
+                    <div class="bg-gray-800/70 backdrop-blur-lg rounded-2xl p-8 shadow-xl border border-purple-800 flex flex-col items-center text-center">
+                        <img src="https://image.pollinations.ai/prompt/smiling%20fit%20man%20portrait?width=120&height=120&nologo=true" alt="Client Mark T." class="w-32 h-32 rounded-full object-cover mb-6 border-4 border-purple-500" loading="lazy" decoding="async">
+                        <p class="text-lg text-purple-100 italic mb-6">"As a busy professional, FitLife's flexible plans and app were a game-changer. I can fit my workouts in, track my meals, and stay motivated with their amazing community."</p>
+                        <h4 class="font-semibold text-xl text-white">- Mark T.</h4>
+                        <p class="text-purple-300">Software Engineer</p>
+                    </div>
+                    <!-- Testimonial 3 -->
+                    <div class="bg-gray-800/70 backdrop-blur-lg rounded-2xl p-8 shadow-xl border border-purple-800 flex flex-col items-center text-center">
+                        <img src="https://image.pollinations.ai/prompt/smiling%20athletic%20woman%20portrait?width=120&height=120&nologo=true" alt="Client Emily R." class="w-32 h-32 rounded-full object-cover mb-6 border-4 border-purple-500" loading="lazy" decoding="async">
+                        <p class="text-lg text-purple-100 italic mb-6">"The nutrition coaching was exactly what I needed. It wasn't just about dieting, but building a sustainable, healthy relationship with food. Highly recommend!"</p>
+                        <h4 class="font-semibold text-xl text-white">- Emily R.</h4>
+                        <p class="text-purple-300">Freelance Artist</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Section -->
+        <section id="blog" class="py-20 md:py-32 bg-gray-900 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-indigo-900/30 to-gray-800/30 opacity-50 z-0"></div>
+            <div class="container mx-auto px-6 relative z-10">
+                <h2 class="text-4xl md:text-5xl font-extrabold text-center text-white mb-6">Latest From Our Blog</h2>
+                <p class="text-lg md:text-xl text-center text-purple-200 max-w-3xl mx-auto mb-16">Stay informed and inspired with expert articles on fitness, nutrition, and well-being.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <!-- Blog Post 1 -->
+                    <article class="bg-gray-800/60 backdrop-blur-md rounded-2xl shadow-xl overflow-hidden border border-purple-800 hover:border-purple-600 transition-all duration-300">
+                        <img src="https://image.pollinations.ai/prompt/person%20lifting%20weights%20in%20gym%20focus%20on%20strength%20training?width=600&height=400&nologo=true" alt="Strength Training Guide" class="w-full h-56 object-cover" loading="lazy" decoding="async">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-white mb-3">Mastering the Basics: Your Strength Training Guide</h3>
+                            <p class="text-purple-200 text-sm mb-4">Learn the fundamentals of strength training to build muscle and boost your metabolism effectively.</p>
+                            <a href="#" class="text-purple-400 hover:text-purple-300 font-semibold text-lg flex items-center">
+                                Read More <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                            </a>
+                        </div>
+                    </article>
+                    <!-- Blog Post 2 -->
+                    <article class="bg-gray-800/60 backdrop-blur-md rounded-2xl shadow-xl overflow-hidden border border-purple-800 hover:border-purple-600 transition-all duration-300">
+                        <img src="https://image.pollinations.ai/prompt/colorful%20healthy%20salad%20bowl%20nutrition%20focus?width=600&height=400&nologo=true" alt="Healthy Eating Tips" class="w-full h-56 object-cover" loading="lazy" decoding="async">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-white mb-3">Fuel Your Body: Top 10 Healthy Eating Habits</h3>
+                            <p class="text-purple-200 text-sm mb-4">Discover simple yet powerful habits to improve your diet and energy levels, starting today.</p>
+                            <a href="#" class="text-purple-400 hover:text-purple-300 font-semibold text-lg flex items-center">
+                                Read More <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                            </a>
+                        </div>
+                    </article>
+                    <!-- Blog Post 3 -->
+                    <article class="bg-gray-800/60 backdrop-blur-md rounded-2xl shadow-xl overflow-hidden border border-purple-800 hover:border-purple-600 transition-all duration-300">
+                        <img src="https://image.pollinations.ai/prompt/mindful%20woman%20meditating%20outdoors%20mental%20wellness?width=600&height=400&nologo=true" alt="Mental Wellness" class="w-full h-56 object-cover" loading="lazy" decoding="async">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-white mb-3">Beyond Muscles: The Importance of Mental Wellness</h3>
+                            <p class="text-purple-200 text-sm mb-4">Explore how integrating mindfulness and mental health practices can enhance your fitness journey.</p>
+                            <a href="#" class="text-purple-400 hover:text-purple-300 font-semibold text-lg flex items-center">
+                                Read More <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action / Contact Section -->
+        <section id="contact" class="py-20 md:py-32 bg-gradient-to-br from-purple-800 to-indigo-800 text-white relative overflow-hidden">
+            <div class="absolute inset-0 bg-pattern opacity-10 z-0"></div>
+            <div class="container mx-auto px-6 relative z-10 text-center">
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-6">Ready to Start Your Transformation?</h2>
+                <p class="text-lg md:text-xl max-w-3xl mx-auto mb-10">Join thousands who have already transformed their lives with FitLife. Take the first step towards a stronger, healthier, and happier you.</p>
+                <div class="flex flex-col sm:flex-row justify-center gap-6">
+                    <a href="#plans" class="btn-primary bg-white text-purple-700 hover:bg-gray-100 hover:text-purple-900 transition duration-300 ease-in-out transform hover:-translate-y-1 shadow-lg">View All Plans</a>
+                    <a href="mailto:info@fitlife.com" class="btn-secondary border-white text-white hover:bg-white hover:text-purple-700 transition duration-300 ease-in-out transform hover:-translate-y-1 shadow-lg">Contact Us Today</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 py-16 text-gray-400">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div>
+                <a href="#" class="text-3xl font-extrabold text-white mb-4 block">FitLife<span class="text-purple-500">.</span></a>
+                <p class="mb-4">Your ultimate partner in achieving peak fitness and a healthier lifestyle. Empowering you every step of the way.</p>
+                <div class="flex space-x-4 text-2xl">
+                    <a href="#" class="hover:text-purple-400 transition-colors duration-300"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="hover:text-purple-400 transition-colors duration-300"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="hover:text-purple-400 transition-colors duration-300"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="hover:text-purple-400 transition-colors duration-300"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-xl font-bold text-white mb-6">Quick Links</h4>
+                <ul class="space-y-3">
+                    <li><a href="#home" class="hover:text-purple-400 transition-colors duration-300">Home</a></li>
+                    <li><a href="#features" class="hover:text-purple-400 transition-colors duration-300">Features</a></li>
+                    <li><a href="#plans" class="hover:text-purple-400 transition-colors duration-300">Plans & Pricing</a></li>
+                    <li><a href="#app" class="hover:text-purple-400 transition-colors duration-300">Download App</a></li>
+                    <li><a href="#testimonials" class="hover:text-purple-400 transition-colors duration-300">Testimonials</a></li>
+                    <li><a href="#blog" class="hover:text-purple-400 transition-colors duration-300">Blog</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-xl font-bold text-white mb-6">Support</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="hover:text-purple-400 transition-colors duration-300">FAQ</a></li>
+                    <li><a href="#contact" class="hover:text-purple-400 transition-colors duration-300">Contact Us</a></li>
+                    <li><a href="#" class="hover:text-purple-400 transition-colors duration-300">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-purple-400 transition-colors duration-300">Terms of Service</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-xl font-bold text-white mb-6">Get In Touch</h4>
+                <p class="mb-3"><i class="fas fa-map-marker-alt text-purple-400 mr-3"></i>123 Fitness Ave, Wellness City, FL 12345</p>
+                <p class="mb-3"><i class="fas fa-phone-alt text-purple-400 mr-3"></i>(123) 456-7890</p>
+                <p class="mb-3"><i class="fas fa-envelope text-purple-400 mr-3"></i>info@fitlife.com</p>
+            </div>
+        </div>
+        <div class="container mx-auto px-6 text-center mt-12 pt-8 border-t border-gray-800">
+            <p>&copy; 2023 FitLife. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Analytics Script (CRITICAL: MUST BE EXACTLY BEFORE </body>) -->
+    <script src="https://alphasite.saadsafi.dev/tracker.js" async></script>
+
+    <!-- Main JavaScript -->
+    <script>
+        // Mobile menu toggle functionality
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const closeMobileMenuButton = document.getElementById('close-mobile-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.remove('-translate-x-full');
+        });
+
+        closeMobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.add('-translate-x-full');
+        });
+
+        // Close mobile menu when a link inside it is clicked
+        document.querySelectorAll('#mobile-menu a').forEach(item => {
+            item.addEventListener('click', () => {
+                mobileMenu.classList.add('-translate-x-full');
+            });
+        });
+
+        // Add 'scrolled' class to header on scroll for subtle style change
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-xl', 'bg-gray-900/90');
+                header.classList.remove('bg-gray-900/80');
+            } else {
+                header.classList.remove('shadow-xl', 'bg-gray-900/90');
+                header.classList.add('bg-gray-900/80');
+            }
+        });
+    </script>
+</body>
+</html>
